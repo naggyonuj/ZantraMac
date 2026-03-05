@@ -1,0 +1,25 @@
+name: Build Mac App
+on: [push]
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - name: Kód letöltése
+        uses: actions/checkout@v3
+
+      - name: Node.js telepítése
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: Csomagok telepítése
+        run: npm install
+
+      - name: Mac DMG generálása
+        run: npm run build
+
+      - name: Kész DMG fájl feltöltése
+        uses: actions/upload-artifact@v3
+        with:
+          name: Zantra-Studio-Mac-App
+          path: dist/*.dmg

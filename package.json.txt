@@ -1,0 +1,32 @@
+{
+  "name": "zantrastudio",
+  "version": "1.0.0",
+  "description": "ZantraStudio - Fejlesztette Paul Martinez - AIProcessPilot",
+  "main": "main.js",
+  "author": "Paul Martinez",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.paulmartinez.zantrastudio",
+    "productName": "Zantra Studio",
+    "mac": {
+      "category": "public.app-category.music",
+      "target": "dmg",
+      "icon": "icon.icns"
+    },
+    "dmg": {
+      "title": "Install Zantra Studio",
+      "background": null,
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}
